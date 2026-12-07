@@ -3211,7 +3211,7 @@
 				)
 			)
 		)
-		(property "Value" "10n"
+		(property "Value" "10n 50V X7R"
 			(at 0 1.68 90)
 			(layer "F.Fab")
 			(uuid "f7e955cd-02e5-4f4d-a034-f54edb4736d7")
@@ -4540,7 +4540,7 @@
 				)
 			)
 		)
-		(property "Value" "10n"
+		(property "Value" "10n 50V X7R"
 			(at 0 1.679999 135)
 			(layer "F.Fab")
 			(uuid "9198997b-4a5a-40ba-9b97-ae193a23e384")
@@ -4940,7 +4940,7 @@
 				)
 			)
 		)
-		(property "Value" "1u"
+		(property "Value" "1u 25V X7R"
 			(at 0 1.679999 135)
 			(layer "F.Fab")
 			(uuid "e905d6ff-7cc8-4244-a35d-4558d8bc2463")
@@ -5836,7 +5836,7 @@
 				)
 			)
 		)
-		(property "Value" "1u"
+		(property "Value" "1u 25V X7R"
 			(at 0 1.679999 135)
 			(layer "F.Fab")
 			(uuid "59e5b585-f20e-46d3-bb9d-25a1b3ef8f66")

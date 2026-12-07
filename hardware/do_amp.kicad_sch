@@ -1928,7 +1928,7 @@
 		(dnp no)
 		(uuid "1f398865-27d9-4da1-879e-f30f0ebcdcf1")
 		(property "Reference" "C5"
-			(at 163.576 100.33 0)
+			(at 163.576 94.615 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1938,8 +1938,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10n"
-			(at 163.576 102.87 0)
+		(property "Value" "10n 50V X7R"
+			(at 163.576 97.155 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2279,25 +2279,25 @@
 		(dnp no)
 		(uuid "63c755f8-b55d-49c6-ac6c-7f567b00e231")
 		(property "Reference" "C6"
-			(at 151.13 58.4199 0)
+			(at 157.48 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
-		(property "Value" "1u"
-			(at 151.13 60.9599 0)
+		(property "Value" "1u 25V X7R"
+			(at 157.48 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
@@ -2450,7 +2450,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1u"
+		(property "Value" "1u 25V X7R"
 			(at 187.96 60.9599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2612,7 +2612,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10n"
+		(property "Value" "10n 50V X7R"
 			(at 184.15 119.3799 0)
 			(show_name no)
 			(do_not_autoplace no)
