@@ -3182,7 +3182,7 @@
 			(uuid "661d8045-26ee-428f-bed1-a74bbb97fe50")
 		)
 		(embedded_fonts no)
-		(model "${KICAD_KML_CUSTOM_MODELS}/TP5551-SR.stp"
+		(model "${KMLIB_LOCAL}/3dmodels/IC_SMD.3dshapes/TP5551-SR.stp"
 			(offset
 				(xyz 0 0 0)
 			)
