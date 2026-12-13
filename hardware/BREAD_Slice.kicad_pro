@@ -715,7 +715,9 @@
       "DO Amplifier"
     ]
   ],
-  "text_variables": {},
+  "text_variables": {
+    "SOURCE_STAMP": "UNSTAMPED"
+  },
   "tuning_profiles": {
     "meta": {
       "version": 0
