@@ -1,0 +1,20 @@
+* AQDO front end: the galvanic DO probe on J2, its load R1, and IC1 (TP5551) as a
+* non-inverting amplifier on a 3.0 V rail, into the Nano's A0.
+* Read by check.py, which adds the analysis and compares the parts with the schematic.
+* R and C lines give their nodes in the order of the part's pins 1 and 2.
+.include "models/tp5551_datasheet.lib"
+
+* +3V0: U2 (XC6206P302MR) as an ideal 3.0 V source
+V3 p3v0 0 DC 3.0
+C5 0 p3v0 10n
+C6 p3v0 0 1u
+
+* The probe: its voltage at the BNC, already loaded by R1
+Vp probe 0 DC 0 AC 1
+R1 0 probe 7.5k
+R2 probe inp 4.7k
+R3 0 inn 8.2k
+R4 inn out 300k
+XIC1 inp inn p3v0 0 out TP5551_DS
+R5 out a0 220
+C8 a0 0 10n

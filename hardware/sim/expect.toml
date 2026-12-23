@@ -1,0 +1,158 @@
+# Expected behaviour of the DO front end, worked by hand from the schematic, the TP5551
+# datasheet (3PEAK, Rev.B.4) and the probe makers' pages.
+#
+# IC1 is non-inverting: G = 1 + R4 / R3 = 1 + 300k / 8.2k = 37.585. A0 = G x Vprobe. R5 (220) and
+# R2 (4.7k) carry no DC but IC1's bias current (50 pA typ x 4.7k = 0.2 uV).
+# IC1 runs on +3V0, so A0 stops 10 mV (typ, VO; 25 mV max) inside it: 2.990 V typ, 2.975 V at
+# least. The input that reaches it: 2.990 / 37.585 = 79.55 mV typ, 2.975 / 37.585 = 79.15 mV at least.
+# At the bottom A0 stops at 10 mV, 0.27 mV of probe.
+#
+# The Nano's ADC is 10-bit over 0-5 V (4.883 mV a count): A0's 2.99 V is count 612 of 1023,
+# 60 % of its range, and one count is 0.130 mV of probe.
+#
+# The probe. The circuit and its values (7.5k, 4.7k, 8.2k, 300k, 220, XC6206P302MR) are those of
+# DFRobot's Gravity: Analog Dissolved Oxygen Sensor, SEN0237
+# (https://github.com/DFRobot/Gravity_Analog_Dissolved_Oxygen_Sensor, Schematic V1.0). So R1 = 7.5k
+# is the load that maker's probe is used with. DFRobot gives no probe millivolts and no load figure.
+# Its example code (https://wiki.dfrobot.com/sen0237-a/docs/20892) has 1600 mV at the
+# board's output in air-saturated water at 25 C (CAL1_V), +35 mV/C:
+#   25 C: 1600 / 37.585 = 42.57 mV at the probe
+#   40 C (the probe's limit): 1600 + 15 x 35 = 2125 mV, 56.54 mV at the probe
+# With 8.25 mg/L at saturation at 25 C (its DO_Table), 2.99 V is 8.25 x 2.99 / 1.6 = 15.4 mg/L, short
+# of the probe's 0-20 mg/L. 1600 mV is one probe's example value, not a specification.
+# Atlas Scientific's lab-grade probe gives "0 mV - ~100+ to 200+ mV"
+# (https://files.atlas-scientific.com/LG_DO_probe.pdf) and clips here above 79 mV; its mini
+# probe, "0 - 60+ mV" (Mini_DO_probe.pdf), fits up to 79 mV.
+
+mirrors = ["R1", "R2", "R3", "R4", "R5", "C5", "C6", "C8"]
+
+# Pins in the order of the X line's nodes.
+[ic.IC1]
+value = "TP5551-SR"
+pins = ["3", "2", "7", "4", "6"]
+
+# ---- DC: the probe swept past clipping.
+[[case]]
+name = "dc"
+analysis = ".dc Vp 0 120m 0.05m"
+vectors = ["let iprobe = -i(vp)", "let gain = deriv(v(a0))"]
+
+# Ends and middle of the span: 2, 40 and 75 mV. atol: 5 uV of offset (max) x 37.585 = 0.19 mV
+[[measure]]
+case = "dc"
+name = "a0_2mv"
+meas = "find v(a0) at=2m"
+expect = 0.07517
+atol = 0.0002
+
+[[measure]]
+case = "dc"
+name = "a0_40mv"
+meas = "find v(a0) at=40m"
+expect = 1.50341
+atol = 0.0002
+
+[[measure]]
+case = "dc"
+name = "a0_75mv"
+meas = "find v(a0) at=75m"
+expect = 2.81890
+atol = 0.0002
+
+# Slope at each: 37.585
+[[measure]]
+case = "dc"
+name = "gain_2mv"
+meas = "find gain at=2m"
+expect = 37.585
+rtol = 0.001
+
+[[measure]]
+case = "dc"
+name = "gain_40mv"
+meas = "find gain at=40m"
+expect = 37.585
+rtol = 0.001
+
+[[measure]]
+case = "dc"
+name = "gain_75mv"
+meas = "find gain at=75m"
+expect = 37.585
+rtol = 0.001
+
+# Air-saturated water with DFRobot's example probe, 25 C: 1.600 V
+[[measure]]
+case = "dc"
+name = "a0_air_25c"
+meas = "find v(a0) at=42.57m"
+expect = 1.6
+atol = 0.0002
+
+# The same at 40 C: 2.125 V, below the ceiling
+[[measure]]
+case = "dc"
+name = "a0_air_40c"
+meas = "find v(a0) at=56.54m"
+expect = 2.125
+atol = 0.0002
+
+# Ceiling and floor: 10 mV inside the 3.0 V rail
+[[measure]]
+case = "dc"
+name = "a0_ceiling"
+meas = "max v(a0)"
+expect = 2.99
+atol = 0.0005
+
+[[measure]]
+case = "dc"
+name = "a0_floor"
+meas = "min v(a0)"
+expect = 0.010
+atol = 0.0005
+
+# The probe voltage at which A0 is 1 mV short of the ceiling: 2.989 / 37.585 = 79.53 mV
+[[measure]]
+case = "dc"
+name = "vprobe_clip"
+meas = "when v(a0)=2.989 rise=1"
+expect = 0.07953
+rtol = 0.001
+
+# What the probe drives: R1 = 7.5k, 40 mV / 7.5k = 5.333 uA (IC1's input adds 50 pA)
+[[measure]]
+case = "dc"
+name = "probe_current"
+meas = "find iprobe at=40m"
+expect = 5.333e-6
+rtol = 0.001
+
+# ---- AC about 40 mV: IC1's 3.5 MHz / 37.585 = 93.1 kHz and R5 C8's 1 / (2 pi x 220 x 10n) = 72.3 kHz
+# together: -3 dB at 52.2 kHz. There is no low-frequency filter ahead of the ADC.
+[[case]]
+name = "ac"
+alter = ["alter vp dc = 40m"]
+analysis = ".ac dec 100 1 10meg"
+vectors = ["let n = abs(v(a0)) / 37.5854", "let rc = abs(v(a0) / v(out))"]
+
+[[measure]]
+case = "ac"
+name = "a0_gain"
+meas = "find n at=10"
+expect = 1.0
+rtol = 0.001
+
+[[measure]]
+case = "ac"
+name = "r5c8_f3db"
+meas = "when rc=0.70711 fall=1"
+expect = 72343
+rtol = 0.02
+
+[[measure]]
+case = "ac"
+name = "a0_f3db"
+meas = "when n=0.70711 fall=1"
+expect = 52234
+rtol = 0.05
