@@ -1,0 +1,30 @@
+* TP5551 DATASHEET STAND-IN - NOT A VENDOR MODEL.
+*
+* 3PEAK's design-tools page (https://www.3peak.com/design-tools, 2026-12-23) lists SPICE
+* models for the TPR33/TPR35 and TPH2501 only. Built from the TP5551/TP5552/TP5554
+* datasheet, Rev.B.4, electrical characteristics (VDD = 5 V, 27 C), typical values:
+*   open-loop gain 120 dB (AVO), one pole, unity-gain bandwidth 3.5 MHz (GBW)
+*   output to within 10 mV of either rail (VO, RL = 10 k; 25 mV max)
+*   input bias current 50 pA (IB, here into both inputs), CIN 3 pF differential, 2 pF common
+*   quiescent current 1.2 mA (IQ, TP5551)
+* It does NOT model: offset voltage (5 uV max, 0.19 mV at the output here), chopper ripple and
+*   noise, slew rate (2.5 V/us), output current limit (50 mA), the input common-mode limits
+*   (V- - 0.1 V to V+ + 0.1 V), supply voltage dependence, temperature.
+* The swing is quoted at VDD = 5 V; the datasheet gives none at 3 V.
+* Pins: IN+ IN- V+ V- OUT
+.SUBCKT TP5551_DS inp inn vdd vss out swing=10m
+Ibp inp 0 DC 50p
+Ibn inn 0 DC 50p
+Cd inp inn 3p
+Ccp inp 0 2p
+Ccn inn 0 2p
+Iq vdd vss DC 1.2m
+* 1 mS into 1 Gohm = 120 dB; C1 = 1 mS / (2 pi x 3.5 MHz)
+Gm 0 n1 inp inn 1m
+R1 n1 0 1g
+C1 n1 0 45.473p
+* Keep the gain node near the rails, so it does not wind up when the output clips.
+Bcl n1 0 I = 10m * (max(V(n1) - V(vdd) - 0.1, 0) + min(V(n1) - V(vss) + 0.1, 0))
+Bout n2 0 V = min(max(V(n1), V(vss) + {swing}), V(vdd) - {swing})
+Rout n2 out 1
+.ENDS
