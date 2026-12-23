@@ -2,7 +2,7 @@
 
 AQDO reads a dissolved-oxygen probe for aquaculture and water-quality
 experiments. The probe plugs into a BNC jack (J2) and works into R1
-(7.5k). IC1, a TP5551 op-amp on its own +3V0 rail from U2 (XC6206),
+(7.5k). IC1, a TP5551 op-amp on its own +3V0 rail from U2 (XC6206P302MR),
 amplifies the probe voltage by 1 + R4/R3 (300k / 8.2k, about 37.6). The
 result reaches the Nano's A0 through R5 (220 Ω).
 
@@ -30,11 +30,11 @@ result reaches the Nano's A0 through R5 (220 Ω).
 
 ## Status
 
-- Built: not yet built. The silkscreen title reads "R1 11-2026".
+- Built: not yet built. The silkscreen title reads "G3 r1 12-2026".
+- Assembly: solder D1 after the JLC panel's rails are off and the edge is
+  sanded; a break-off tab sits partly in front of it.
 - Tested: no bench records.
-- Known issues: [#8](https://github.com/feastorg/Slice_AQDO/issues/8)
-  (buck values, part numbers, the BNC exception and the silk title, left
-  after core v1) and [#4](https://github.com/feastorg/Slice_AQDO/issues/4)
+- Known issues: [#4](https://github.com/feastorg/Slice_AQDO/issues/4)
   (no SPICE bench of the DO front end yet).
 
 ## Use
