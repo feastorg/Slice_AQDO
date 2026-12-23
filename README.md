@@ -31,9 +31,10 @@ result reaches the Nano's A0 through R5 (220 Ω).
 ## Status
 
 - Built: not yet built. The silkscreen title reads "G3 r1 12-2026".
+- Assembly: solder D1 after the JLC panel's rails are off and the edge is
+  sanded; a break-off tab sits partly in front of it.
 - Tested: no bench records.
-- Known issues: [#8](https://github.com/feastorg/Slice_AQDO/issues/8)
-  (datasheets behind the part numbers) and [#4](https://github.com/feastorg/Slice_AQDO/issues/4)
+- Known issues: [#4](https://github.com/feastorg/Slice_AQDO/issues/4)
   (no SPICE bench of the DO front end yet).
 
 ## Use
