@@ -20,7 +20,7 @@ result reaches the Nano's A0 through R5 (220 Ω).
 **Probes in one tank.** The probe input is not isolated, and the BNC shell is the
 board's ground. Do not share a tank with an earthed pump or heater unless the
 Loaf's supply floats and no USB cable is connected: a current through the water
-upsets the reading and can damage the reference electrode. Power AQEC off
+upsets the reading and can damage the probe. Power AQEC off
 while you read oxygen in the same water.
 
 ## Nano pin map
@@ -51,9 +51,10 @@ Firmware: none yet. Firmware for this board must read the e-stop (D2)
 with no internal pull-up, as [Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-polarity)
 requires of a G3 board.
 
-**A0 below about 30 mV means no probe, a broken wire, a short or reversed polarity,
-not zero oxygen.** R1 pulls an open input to 0 V. Raise a fault, not a low-oxygen
-alarm.
+**A0 below about 30 mV: check the probe and the water.** No probe, a broken wire, a
+short and reversed polarity all read like this, because R1 pulls an open input to 0 V.
+So does water with almost no oxygen (below about 0.15 mg/L with the example probe
+below). The board cannot tell them apart: raise an alarm that names both.
 
 A0 = 37.6 × the probe voltage, from 10 mV up to 2.99 V, where IC1 reaches
 its 3.0 V rail. So the probe can give up to 79 mV, and A0 uses 60 % of the
