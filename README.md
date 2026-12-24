@@ -15,7 +15,13 @@ result reaches the Nano's A0 through R5 (220 Ω).
 
 | Ref | Label on the board | What it carries |
 | --- | --- | --- |
-| J2 | none (BNC jack) | DO probe: centre pin to R1 and the amplifier input, shell to GND |
+| J2 | DO PROBE (BNC jack) | DO probe: centre pin to R1 and the amplifier input, shell to GND |
+
+**Probes in one tank.** The probe input is not isolated, and the BNC shell is the
+board's ground. Do not share a tank with an earthed pump or heater unless the
+Loaf's supply floats and no USB cable is connected: a current through the water
+upsets the reading and can damage the probe. Power AQEC off
+while you read oxygen in the same water.
 
 ## Nano pin map
 
@@ -30,7 +36,9 @@ result reaches the Nano's A0 through R5 (220 Ω).
 
 ## Status
 
-- Built: not yet built. The silkscreen title reads "G3 r1 12-2026".
+- Built: not yet built. The silkscreen title reads
+  "BREAD Slice / Dissolved / Oxygen / SLC_AQDO / G3 r1 12-2026".
+- Soldered by hand: A1, D1, IC1, J1 and J2. The dot beside IC1 marks pin 1.
 - Assembly: solder D1 after the JLC panel's rails are off and the edge is
   sanded; a break-off tab sits partly in front of it.
 - Tested: no bench records. The front end is checked in simulation (see
@@ -43,9 +51,27 @@ Firmware: none yet. Firmware for this board must read the e-stop (D2)
 with no internal pull-up, as [Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-polarity)
 requires of a G3 board.
 
+**A0 below about 30 mV: check the probe and the water.** No probe, a broken wire, a
+short and reversed polarity all read like this, because R1 pulls an open input to 0 V.
+So does water with almost no oxygen (below about 0.15 mg/L with the example probe
+below). The board cannot tell them apart: raise an alarm that names both.
+
 A0 = 37.6 × the probe voltage, from 10 mV up to 2.99 V, where IC1 reaches
 its 3.0 V rail. So the probe can give up to 79 mV, and A0 uses 60 % of the
-Nano's 5 V ADC range (count 612 of 1023, 0.13 mV of probe a count).
+Nano's 5 V ADC range (count 612 of 1023, 0.13 mV of probe a count). 2.99 V is
+typical; the 3.0 V regulator's tolerance can bring it down to about 2.9 V. There is
+no low-pass filter ahead of the ADC (-3 dB at 52 kHz): average over whole mains
+periods.
+
+This board does not measure temperature, and the probe's output and the
+oxygen saturation both depend on it: take it from another sensor.
+
+**Supply.** The Nano's ADC measures against its 5 V rail. On USB alone that rail is
+near 4.7 V and every count reads about 6 % high. Calibrate and measure on the
+same supply.
+
+**USB.** A USB cable in the Nano puts about 4 V on the +12V of a Loaf that has
+no power. Power the Loaf, or take the slice out first.
 
 The circuit is the one DFRobot uses with its galvanic probe (SEN0237). With
 that maker's example calibration, 1.6 V at the output in air-saturated
