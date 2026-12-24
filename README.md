@@ -35,7 +35,7 @@ thermocouples with insulated junctions.
 
 | Pin | Net | Purpose |
 | --- | --- | --- |
-| D2 | ESTOP | E-stop input, LOW = stop: bus pin 6 through R6 (1k), R7 (100k) to GND |
+| D2 | ESTOP | E-stop input, LOW = stop: bus pin 6, R6 (1k), R7 (100k) to GND, through the buffer U3 |
 | D3 | INT | slot bus INT |
 | D4 | SYNC | slot bus SYNC |
 | D5 | LED | status LED D1 (WS2812B-4020) |
@@ -55,9 +55,13 @@ thermocouples with insulated junctions.
 
 ## Use
 
-Firmware: none yet. Firmware for this board must read the e-stop (D2)
-with no internal pull-up, as [Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-polarity)
-requires of a G3 board.
+Firmware: none yet.
+
+**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on:
+U3 keeps such a sketch from holding the other Slices at run, but this Slice would no
+longer see a stop. Do not run example sketches that use pins 2 to 5: D3, D4 and D5 are
+INT, SYNC and the status LED.
+([Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input))
 
 **Calibration.** On the supply you will measure on:
 
@@ -88,8 +92,10 @@ oxygen saturation both depend on it: take it from another sensor.
 near 4.7 V and every count reads about 6 % high. Calibrate and measure on the
 same supply.
 
-**USB.** A USB cable in the Nano puts about 4 V on the +12V of a Loaf that has
-no power. Power the Loaf, or take the slice out first.
+**USB.** The 5 V buck starts at about 7.6 V on the bus (8.1 V at most) and stops at
+about 6.7 V (7.4 V at most), so it stays off while only USB feeds the Slice. USB still puts
+about 4 V on the bus of an unpowered Loaf: do not plug USB into a Slice there. Unplug it
+before you switch the Loaf off: other Slices may lack this protection.
 
 The circuit is the one DFRobot uses with its galvanic probe (SEN0237). With
 that maker's example calibration, 1.6 V at the output in air-saturated
