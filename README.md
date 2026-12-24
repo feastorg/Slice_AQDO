@@ -17,6 +17,9 @@ result reaches the Nano's A0 through R5 (220 Ω).
 | --- | --- | --- |
 | J2 | DO PROBE (BNC jack) | DO probe: centre pin to R1 and the amplifier input, shell to GND |
 
+**Only a galvanic oxygen probe goes in this jack.** The other water slices use the same
+BNC, and an ORP probe here can read as a normal oxygen value.
+
 **Probes in one tank.** The probe input is not isolated, and the BNC shell is the
 board's ground. Do not share a tank with an earthed pump or heater unless the
 Loaf's supply floats and no USB cable is connected: a current through the water
@@ -55,6 +58,16 @@ thermocouples with insulated junctions.
 Firmware: none yet. Firmware for this board must read the e-stop (D2)
 with no internal pull-up, as [Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-polarity)
 requires of a G3 board.
+
+**Calibration.** On the supply you will measure on:
+
+1. Hold the probe in air-saturated water, stirred, until A0 is steady. Note A0 as A0sat,
+   and the water's temperature and the air pressure.
+2. Look up the oxygen saturation at that temperature and pressure (8.26 mg/L at 25 °C and
+   1013 hPa).
+3. Oxygen = saturation × A0 / A0sat, for water at the same temperature. At another
+   temperature the probe needs its maker's correction too.
+4. Check the zero in a sodium sulfite solution: A0 falls below about 30 mV.
 
 **A0 below about 30 mV: check the probe and the water.** No probe, a broken wire, a
 short and reversed polarity all read like this, because R1 pulls an open input to 0 V.
