@@ -63,7 +63,7 @@ requires of a G3 board.
 
 1. Hold the probe in air-saturated water, stirred, until A0 is steady. Note A0 as A0sat,
    and the water's temperature and the air pressure.
-2. Look up the oxygen saturation at that temperature and pressure (8.26 mg/L at 25 °C and
+2. Look up the oxygen saturation at that temperature and pressure (8.26 mg/L in fresh water at 25 °C and
    1013 hPa).
 3. Oxygen = saturation × A0 / A0sat, for water at the same temperature. At another
    temperature the probe needs its maker's correction too.
