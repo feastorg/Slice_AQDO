@@ -9,17 +9,20 @@ The board is not built, so nothing has been measured. Values marked "calculated"
 fails, switch off, do what it says, and repeat it before you go on. The simulation of the front end:
 [README](../README.md#use).
 
-- **You need** a Nano with a test sketch; a bench supply for 12 V with a current limit and an output
-  switch; a meter; an oscilloscope; three plug wires for the bus socket J1; 1 kΩ on two clip leads, the
-  **stop lead**; a BNC lead with two clips; a 1.5 V AA cell with 33 kΩ, 10 kΩ and another 1 kΩ, the **test
-  cell**; and for the last section a galvanic oxygen probe with a BNC plug, two beakers, water, fresh
-  sodium sulfite solution, and a thermometer.
+- **You need** a Nano with a test sketch; a bench supply for 12 V with a current limit and an output switch;
+  a meter; an oscilloscope; three plug wires for the bus socket J1; 1 kΩ on two clip leads, the **stop
+  lead**; a BNC lead with two clips; a 1.5 V AA cell with 33 kΩ, 10 kΩ and another 1 kΩ, the **test cell**;
+  and for the last section a galvanic oxygen probe with a BNC plug, two beakers, water, sodium sulfite, a
+  thermometer, gloves and safety glasses.
 - **The test sketch** does not exist yet. It needs about ten lines: `Serial` at 115200, the Nano's D2, D3
   and D4 as inputs with no pull-up, `StatusLed` of bread-slice-core on green, and once a second
   `analogRead(A0)` and `digitalRead(2)` on one line. Load it with the Nano on the desk.
-- **What can hurt.** This board has no dangerous voltage and no hot part. The board itself can be
-  destroyed: nothing protects U1 against reversed polarity, and 12 V on a signal pin destroys the Nano.
-  Plug wires into J1 only with everything off.
+- **What can hurt.** This board has no dangerous voltage and no hot part. The board itself can be destroyed:
+  nothing protects U1 against reversed polarity, and 12 V on a signal pin destroys the Nano. Plug wires into
+  J1 only with everything off. **The probe's filling solution can be caustic** (some makers use sodium
+  hydroxide). Read its label first. Wear gloves and safety glasses when you fill the probe, and rinse spills
+  with plenty of water. Sodium sulfite: keep it off skin and eyes, and never mix it with acid, which sets a
+  harmful gas free.
 - **The probe goes on last,** in a beaker. No step here puts it in a tank, least of all in one with fish:
   the input is not isolated, and one side of the probe is this board's ground. Sodium sulfite takes the
   oxygen out of water: it never goes near a tank.
@@ -122,13 +125,14 @@ plastic, with no earthed heater, stirrer or thermocouple in them.
     full of air at 25 °C. Write A0 and the temperature down: this is your probe's figure.
     - Under 30 mV: the probe is reversed, shorted, open or not filled. At +3V0: this probe gives more than
       79 mV and does not fit this board.
-13. The tip in fresh sodium sulfite solution, which holds no oxygen: A0 falls below 30 mV, in some
-    minutes. Rinse it. In the air again it comes back to within 10 % of the first figure (my own limit).
+13. Stir about 2 g of sodium sulfite into 100 ml of water, far more than the oxygen in it needs
+    (calculated), and put the tip in: A0 falls below 30 mV, in some minutes. Rinse it. In the air again it
+    comes back to within 10 % of the first figure (my own limit).
     - It does not fall: old solution, or not an oxygen probe. It does not come back: rinse it longer, then
       look up what its maker says about the membrane.
-14. The tip in plain water, pull the USB cable out: A0 moves by less than 20 mV (my own limit). If it
-    jumps, a current flows through the probe to earth: find what earths the beaker. In both cases switch
-    off, take the probe out, and store it as its maker says.
+14. The tip in plain water. Stir gently until A0 is steady, keep stirring, and pull the USB cable out: A0
+    moves by less than 20 mV (my own limit). If it jumps, a current flows through the probe to earth: find
+    what earths the beaker. In both cases switch off, take the probe out, and store it as its maker says.
 
 **A board that passes this page is still not ready for** a tank: read "Probes in one tank" in the README
 first. It has no firmware, so no calibration, no temperature correction and no alarm for a dead probe, and
