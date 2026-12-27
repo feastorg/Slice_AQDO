@@ -30,7 +30,8 @@ fails, switch off, do what it says, and repeat it before you go on. The simulati
   V. **If something smokes or gets hot: the 12 V first, at the supply's output switch, then USB.**
 - **Where to clip.** Ground is J2's shell. Oscilloscope ground only there, never on J2's centre: an
   earthed oscilloscope or a PC earths the board, which is harmless until a probe stands in earthed water.
-  "+12V" is the bare pad of D2, which is not fitted, nearer the bus socket J1, "+5V" the Nano's 5V pin,
+  "+12V" is the bare pad of D2, which is not fitted, nearer the bus socket J1, "+5V" the Nano's 5V pin
+  (with the Nano out: the 4th hole from the end away from "USB", on the side away from the bus socket),
   "+3V0" the end of C6 nearer R5, "A0" the end of R5 nearer the board's LED edge.
 
 ## Before power
@@ -108,9 +109,10 @@ This Slice drives nothing, so a stop has nothing to switch off here. It must rea
 
 ## An hour in the case
 
-11. On the Loaf or the bench supply, the test cell with 33 kΩ on J2, the case closed as far as the leads
-    allow. Note V, A0 and +3V0 at the start and after one hour: A0 / V has moved by less than 2 % (my own
-    limit), and nothing on the board is too hot to touch.
+11. Back on the bench supply: everything off, plug wires as under First power, polarity checked with the
+    meter again, limit 0.3 A. The test cell with 33 kΩ on J2, the case closed as far as the leads allow.
+    Note V, A0 and +3V0 at the start and after one hour. Read them with the case open, then close it. A0 /
+    V has moved by less than 2 % (my own limit), and nothing on the board is too hot to touch.
     - If it moved more: note +3V0, then check IC1's joints, R3 and R4. In both cases switch off, and take
       the test cell apart, or it runs down.
 
